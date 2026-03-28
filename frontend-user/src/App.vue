@@ -18,6 +18,7 @@
         :default-active="$route.path"
       >
         <el-menu-item index="/">欢迎页</el-menu-item>
+        <el-menu-item index="/products">商品展示</el-menu-item>
         <el-menu-item index="/about">关于项目</el-menu-item>
       </el-menu>
     </el-header>

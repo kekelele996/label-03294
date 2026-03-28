@@ -35,6 +35,10 @@ const showGreeting = () => {
 const goToAbout = () => {
   router.push('/about')
 }
+
+const goToProducts = () => {
+  router.push('/products')
+}
 </script>
 
 <template>
@@ -54,6 +58,9 @@ const goToAbout = () => {
           </el-button>
           <el-button class="ghost-btn" size="large" round @click="goToAbout">
             查看项目说明
+          </el-button>
+          <el-button type="success" size="large" round @click="goToProducts">
+            商品展示
           </el-button>
         </div>
 
