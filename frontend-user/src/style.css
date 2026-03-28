@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap');
+
+:root {
+  --bg-base: #071324;
+  --bg-layer-a: #10243d;
+  --bg-layer-b: #1d3558;
+  --ink-main: #e2e8f0;
+  --ink-muted: #bed0e8;
+  --line-soft: rgba(255, 255, 255, 0.18);
+  --card-bg: rgba(9, 20, 35, 0.62);
+  --card-shadow: 0 30px 70px rgba(4, 8, 20, 0.35);
+  --radius-xl: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--ink-main);
+  background:
+    radial-gradient(circle at 12% 8%, #164e63 0%, transparent 38%),
+    radial-gradient(circle at 92% 10%, #7c2d12 0%, transparent 33%),
+    radial-gradient(circle at 74% 84%, #1e3a8a 0%, transparent 34%),
+    linear-gradient(150deg, var(--bg-base) 8%, var(--bg-layer-a) 58%, var(--bg-layer-b) 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mix-blend-mode: overlay;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  opacity: 0.52;
+  filter: blur(82px);
+  background:
+    radial-gradient(circle at 22% 30%, rgba(103, 232, 249, 0.34), transparent 42%),
+    radial-gradient(circle at 80% 24%, rgba(251, 146, 60, 0.3), transparent 38%),
+    radial-gradient(circle at 48% 78%, rgba(125, 211, 252, 0.26), transparent 40%);
+  animation: aura-shift 18s ease-in-out infinite alternate;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.panel-glass {
+  background: var(--card-bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.page-shell {
+  width: min(1120px, 100%);
+}
+
+@keyframes aura-shift {
+  from {
+    transform: translate3d(-1%, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(1%, -2%, 0) scale(1.07);
+  }
+}
